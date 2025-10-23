@@ -58,8 +58,31 @@ from book
 where publisher='대한미디어' and price >= 30000;
 
 -- stored procedures
-call `madangdb`.`do_repeat`(1000);
-select @x as p1;
+set @r = 0;
+call do_repeat(10, @r);
+select @r as p1;
+
+CALL `madangdb`.`InsertBook`(13, '스포츠과학', '마당과학서적', 25000);
+
+CALL `madangdb`.`BookInsertOrUpdate`(14, '스포츠과학', '마당과학서적', 25000);
+
+CALL `madangdb`.`Averageprice`(@myValue);
+select @myValue;
+
+-- trigger
+set global log_bin_trust_function_creators=on;
+
+use madangdb;
+insert into book values(15, '스포츠 과학 1', '이상미디어', 25000);
+select * from book where bookid=15;
+select * from book_log where bookid=18;	-- 결과 확인
+
+insert into book(bookid, bookname, publisher, price)
+values(18,'K-Digital의 정석2','부산대학교',10000);
+
+update book
+set price = 7000
+where bookid = 17;
 
 -- functions
 select do_repeat2(1000);
